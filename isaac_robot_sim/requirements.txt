@@ -1,0 +1,3 @@
+# Isaac Sim provides its own Python runtime (./python.sh).
+# Install only host-side helpers if you edit configs outside Isaac Sim.
+PyYAML>=6.0

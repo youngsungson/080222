@@ -1,0 +1,39 @@
+# Isaac Sim robot simulator defaults
+# Override with: ./python.sh run_simulator.py --config config/default.yaml
+
+simulation:
+  headless: false
+  width: 1280
+  height: 720
+  renderer: RayTracedLighting
+  physics_dt: 0.0166666667
+  rendering_dt: 0.0166666667
+  stage_units_in_meters: 1.0
+
+scene:
+  # ground_plane | warehouse | empty
+  environment: ground_plane
+  # meters; used when environment == warehouse (optional reference)
+  warehouse_usd: /Isaac/Environments/Simple_Warehouse/warehouse.usd
+
+robot:
+  # franka | jetbot | both
+  type: franka
+  franka:
+    usd: /Isaac/Robots/FrankaRobotics/FrankaPanda/franka.usd
+    prim_path: /World/Franka
+    position: [0.0, 0.0, 0.0]
+  jetbot:
+    usd: /Isaac/Robots/NVIDIA/Jetbot/jetbot.usd
+    prim_path: /World/Jetbot
+    position: [1.5, 0.0, 0.035]
+
+control:
+  # joint_demo | hold_home | velocity_demo
+  mode: joint_demo
+  demo_cycles: 4
+  steps_per_cycle: 100
+
+camera:
+  eye: [2.5, 2.5, 1.5]
+  target: [0.0, 0.0, 0.5]
